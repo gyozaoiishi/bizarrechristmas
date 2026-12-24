@@ -9,3 +9,5 @@
 body, .intro, input, select, #share, #save, #copy, #error, #status, footer {font-family:"Gowun Batang","Noto Serif KR",serif;}
 input::placeholder {font-family:inherit;}
 input, select {font-weight:400;}
+
+#viewer{position:fixed;inset:0;z-index:10;overflow:auto;background:rgba(25,40,32,.96);padding:22px 18px 32px;text-align:center}#viewer p{color:#fff6e7;font-size:14px;margin:0 0 14px}#viewer img{display:block;width:100%;max-width:440px;height:auto;margin:0 auto;-webkit-touch-callout:default;user-select:auto;-webkit-user-select:auto}#viewer button{display:block;max-width:440px;margin:12px auto 0}
