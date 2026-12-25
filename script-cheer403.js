@@ -2,30 +2,21 @@ const englishNames=["Jonathan Joestar", "Dio Brando", "Robert E. O. Speedwagon",
 const $=id=>document.getElementById(id);const pick=a=>a[Math.floor(Math.random()*a.length)];const title='🎄 죠죠의 기묘한 크리스마스';const url='https://gyozaoiishi.github.io/bizarrechristmas/?v=4';let current;
 function particle(name){const c=name.replace(/\s*\([^)]*\)$/,'').slice(-1).charCodeAt(0);return c>=44032&&c<=55203&&(c-44032)%28!==0?'과':'와';}
 // Easter egg: Rohan, the one artist who kept his deadline while time accelerated, is far too busy for Christmas.
-const ROHAN_CHANCE=0.05;
+const deadlineRohanCharacter={name:"키시베 로한 (6부)",part:6,gender:"m"};
 const ROHAN_MOMENTS=[
 ['바쁘다. 마감 중이야. 크리스마스는 원고를 넘긴 다음에 와.','해가 뜨고 지기를 반복하는 와중에도 그는 태연하게 원고를 그립니다. 아무래도 크리스마스보다 마감이 중요한 모양입니다.'],
 ['시간이 빨라졌다고? 그래서? 마감이 늦어질 이유는 안 되지.','벽시계 바늘이 선풍기처럼 돌아가는 동안, 그는 혼자서만 평소처럼 원고의 칸을 채워 나갑니다.'],
 ['메리 크리스마스. 됐지? 문 닫고 가. 앞으로 열아홉 장 남았어.','당신이 인사를 마치기도 전에 창밖이 아침에서 밤으로 바뀝니다. 그는 고개도 들지 않고 손만 흔듭니다.'],
-['이 키시베 로한이 크리스마스 따위로 휴재할 것 같나?','거리의 트리는 벌써 치워지고 있지만, 그의 책상 위에는 완성된 원고가 차곡차곡 쌓입니다.'],
 ['벌써 26일이라고? 그래서 뭐? 난 25일에 마감을 끝냈어.','“메리 크리…”까지 말했는데 벌써 26일 아침입니다. 그는 완성한 원고를 가지런히 정리하고 있습니다.'],
 ['다른 만화가들은 마감을 못 지켰다더군. 물론 이 키시베 로한은 지켰지만.','편집부의 전화벨이 쉴 새 없이 울립니다. 그는 여유롭게 차를 마시며 마감을 끝낸 원고를 내보입니다.'],
-['크리스마스가 몇 초 만에 지나가든 내 알 바 아니야. 지금 마감 중이라고.','창밖으로 산타의 썰매가 쌩 하고 지나갑니다. 그는 커튼을 치고 다시 펜을 잡습니다.'],
-['세상이 이 모양인데도 크리스마스를 챙기겠다고? 너도 참 별난 녀석이군.','구름이 빨리 감기처럼 흘러가는 거리에서 당신이 선물 상자를 내밀자, 그가 처음으로 펜을 멈춥니다.'],
-['거기 서 있을 거면 이 원고나 편집부에 갖다 줘. 해가 또 지기 전에.','그는 잉크가 마른 원고 봉투를 당신 품에 안깁니다. 현관을 나서기도 전에 노을이 집니다.'],
-['선물? 내 신작을 가장 먼저 읽을 기회보다 대단한 게 있다고 생각해?','당신이 선물 이야기를 꺼내자 그는 방금 완성한 원고를 눈앞에 펼쳐 보입니다. 페이지가 바람처럼 넘어갑니다.'],
-['트리 장식할 시간에 선 하나를 더 긋겠어. 방해하지 마.','당신이 트리에 장식 하나를 거는 사이 잎이 모두 말라 버립니다. 그는 그 모습까지 빠르게 스케치합니다.'],
-['산타가 지나갔다고? 잘됐군. 취재할 틈도 없었는데.','지붕 위에서 방울 소리가 1초쯤 들리고 양말에 선물이 생깁니다. 그는 아쉬운 듯 창밖을 내다봅니다.'],
 ['잉크가 마르는 속도까지 빨라졌어. 이건 오히려 편하군.','펜촉이 닿자마자 잉크가 바싹 마릅니다. 그는 만족스러운 얼굴로 다음 장을 넘깁니다.'],
-['5분만 기다려. 아, 지금은 5분이 며칠이었지?','당신이 의자에 앉자마자 달력이 몇 장이나 넘어갑니다. 케이크 위의 초는 이미 다 녹았습니다.'],
-['네 크리스마스 이야기는 좀 궁금하군. 말해 봐. 손은 안 멈출 거니까.','눈이 내리고 녹기를 반복하는 창가에 당신을 앉힙니다. 그의 펜은 계속 움직이지만 귀는 당신 쪽을 향합니다.'],
 ];
 function deadlineRohan(name){const [line,scene]=pick(ROHAN_MOMENTS);return{name,summary:`${name}님은 키시베 로한과 시간이 무서운 속도로 가속하는 모리오초에서 기묘한 크리스마스를 보냅니다.`,
 scene,
 gift:'당신을 위해 준비한 크리스마스 선물은 방금 마감을 끝낸 원고의 복사본입니다.',
 line:'「'+line+'」',
 signatureName:'Rohan Kishibe'}}
-function generate(){const name=$('name').value.trim();if(!name){$('error').textContent='이름을 입력해 주세요.';return}const pool=characters.filter(c=>($('part').value==='all'||c.part===Number($('part').value))&&($('gender').value==='all'||c.gender===$('gender').value));if(!pool.length){$('error').textContent='해당 조건의 등장인물이 없어요. 다른 조건을 선택해 주세요.';return}if(['all','6'].includes($('part').value)&&['all','m'].includes($('gender').value)&&Math.random()<ROHAN_CHANCE){show(deadlineRohan(name));return}const c=pick(pool),i=Math.floor(Math.random()*c.scenes.length);const gift=pick([c.gift,c.gift,'손글씨 카드','별 모양 오너먼트','따뜻한 목도리','크리스마스 과자']);const mood=pick([c.mood,c.mood,'뜻밖의 웃음이 피어나는','오래 기억에 남을','소소한 행복이 가득한','조금은 기묘한']);const summary=`${name}님은 ${c.name}${particle(c.name)} ${c.place}에서 ${mood} 크리스마스를 보냅니다.`;current={name,c,summary,scene:c.scenes[i],gift:`당신을 위해 준비한 크리스마스 선물은 ${gift}입니다.`,line:'「'+c.lines[i]+'」',signatureName:englishNames[characters.indexOf(c)]};show(current)}
+function generate(){const name=$('name').value.trim();if(!name){$('error').textContent='이름을 입력해 주세요.';return}const pool=[...characters,deadlineRohanCharacter].filter(c=>($('part').value==='all'||c.part===Number($('part').value))&&($('gender').value==='all'||c.gender===$('gender').value));if(!pool.length){$('error').textContent='해당 조건의 등장인물이 없어요. 다른 조건을 선택해 주세요.';return}const c=pick(pool);if(c===deadlineRohanCharacter){show(deadlineRohan(name));return}const i=Math.floor(Math.random()*c.scenes.length);const gift=pick([c.gift,c.gift,'손글씨 카드','별 모양 오너먼트','따뜻한 목도리','크리스마스 과자']);const mood=pick([c.mood,c.mood,'뜻밖의 웃음이 피어나는','오래 기억에 남을','소소한 행복이 가득한','조금은 기묘한']);const summary=`${name}님은 ${c.name}${particle(c.name)} ${c.place}에서 ${mood} 크리스마스를 보냅니다.`;current={name,c,summary,scene:c.scenes[i],gift:`당신을 위해 준비한 크리스마스 선물은 ${gift}입니다.`,line:'「'+c.lines[i]+'」',signatureName:englishNames[characters.indexOf(c)]};show(current)}
 function show(result){current=result;for(const [id,value] of Object.entries({to:'To. '+current.name,summary:current.summary,scene:current.scene,gift:current.gift,line:current.line,signatureName:current.signatureName}))$(id).textContent=value;$('error').textContent='';$('status').textContent='';$('start').hidden=true;$('result').hidden=false;window.scrollTo(0,0);}
 $('form').onsubmit=e=>{e.preventDefault();try{generate()}catch(err){console.error(err);$('error').textContent='결과 생성 오류: '+err.message+' (페이지를 새로고침해 주세요.)'}};$('again').onclick=()=>{$('result').hidden=true;$('start').hidden=false;window.scrollTo(0,0);};
 $('share').onclick=()=>{if(current)window.open('https://twitter.com/intent/tweet?'+new URLSearchParams({text:title+'\n\n━━━━━━━━━━━━━━\n\n'+current.summary,url}),'_blank','noopener,noreferrer')};
